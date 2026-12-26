@@ -1,17 +1,19 @@
 # Fractal visualizer
 
-Explore which starting points converge to each of the six roots of z⁶ + z⁵ + z⁴ + z³ + z² + z. Each color identifies one root. Dark background pixels mark unresolved points.
+I built a small Flask app to explore how the starting point changes the result of Newton’s method. Each color represents one of the six roots of z⁶ + z⁵ + z⁴ + z³ + z² + z. Dark background pixels show where the method did not converge within 80 iterations.
 
 ![Newton basins at 280 samples per axis](newton.png)
 
-## Run locally with Python 3.13
+## Run with Python 3.13
 
-```sh
+Use a virtual environment.
+
+~~~sh
 python -m pip install -r requirements.txt
 python -m unittest -v
 python app.py
-```
+~~~
 
-Open http://127.0.0.1:5052/ and select Newton basins or Mandelbrot. Choose 32–500 samples per axis and click Render. NumPy generates the grid on [−2, 2]². The Mandelbrot view displays escape times. With a cutoff of 80 iterations, an unresolved point may still escape later.
+Open http://127.0.0.1:5052/ and choose **Newton basins** at resolution 280 to reproduce the plot. Switch to **Mandelbrot** and click **Render** to see how quickly points escape.
 
-Based on Ruslan Sadyrbekov’s original Flask and Matplotlib project. The bounded, vectorized version and tests were prepared with Codex assistance.
+Both views sample the interval −2 to 2 on each axis. You can choose 32–500 samples per axis. A higher resolution adds more starting points but keeps the same iteration limit. A point that stays bounded for 80 steps may still escape later.

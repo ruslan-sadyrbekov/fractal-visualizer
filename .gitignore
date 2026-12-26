@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+outputs/
+instance/
+.env*
+*.db
+*.sqlite*
+*.ipynb
+*.pkl
+*.joblib
